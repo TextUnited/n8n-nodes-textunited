@@ -1,22 +1,67 @@
 # @textunited/n8n-nodes-textunited
 
-This is an n8n community node that lets you use [TextUnited](https://www.textunited.com/) in your n8n workflows.
+[TextUnited](https://www.textunited.com/) is an enterprise language layer that applies approved terminology and style guides to translation jobs, including AI translation. It assigns each translation a method and quality level based on the risk level your team sets.
 
-TextUnited is a translation management platform. This node supports instant text and file translation, creating and reading text-based and file-based translation projects, and managing supported automated processes. See [Operations](#operations) for available actions and [Roadmap](#roadmap) for planned additions.
+This n8n community node connects TextUnited to your workflows, so you can translate text and files, create translation projects, and track supported processes alongside the tools your team already uses.
 
 [n8n](https://n8n.io/) is a fair-code licensed workflow automation platform.
 
-[Installation](#installation)
-[Credentials](#credentials)
-[Operations](#operations)
-[Compatibility](#compatibility)
-[Usage](#usage)
-[Resources](#resources)
-[Roadmap](#roadmap)
+## What you can do
+
+- Translate text and files without creating a project.
+- Create translation projects from text or files for in-house or managed workflows.
+- Start supported quality-evaluation processes when creating a project.
+- Check, retry, or cancel supported processes.
+- Retrieve project information and segments or download completed translated files.
+
+Connect TextUnited to GitHub, content management systems, spreadsheets, file storage services, and other tools supported by n8n. See [Operations](#operations) for available actions and [Roadmap](#roadmap) for planned additions.
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Installation](#installation)
+- [Credentials](#credentials)
+- [Operations](#operations)
+- [Compatibility](#compatibility)
+- [Usage](#usage)
+- [Example workflows](#example-workflows)
+- [Troubleshooting](#troubleshooting)
+- [Roadmap](#roadmap)
+- [Resources](#resources)
+
+## Quick start
+
+1. Install the TextUnited node in your n8n instance. See [Installation](#installation).
+2. Create a TextUnited API credential using your personal access token. See [Credentials](#credentials).
+3. Connect a **Manual Trigger** to a **TextUnited** node and select your credential.
+4. Select **Instant Translation → Translate Instantly**.
+5. Choose a source language and at least one target language.
+6. Set **Specify Segments** to **Define Below**, add a short piece of text, and run the node.
+7. Inspect the output before connecting it to the next step in your workflow.
+
+For a walkthrough, see [How to set up the TextUnited node in n8n](https://www.textunited.com/en/blog/how-to-set-up-textunited-node-in-n8n).
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) and enter `@textunited/n8n-nodes-textunited` under **Settings > Community Nodes > Install**.
+The installation method depends on your n8n setup and permissions.
+
+### Install from the nodes panel
+
+1. Sign in to n8n and open the editor.
+2. Open the **Nodes** panel and search for **TextUnited**.
+3. Select the verified TextUnited node and follow the installation prompts.
+
+An instance owner may need to install the node before other users can use it. See the [TextUnited integration on n8n](https://n8n.io/integrations/textunited/) for more information.
+
+### Install using community node settings
+
+Where community node installation is available in your n8n instance:
+
+1. Open **Settings → Community Nodes → Install**.
+2. Enter `@textunited/n8n-nodes-textunited`.
+3. Follow the installation prompts.
+
+For more information, see the [n8n community node installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 ## Credentials
 
@@ -27,7 +72,7 @@ This node uses the **TextUnited API** credential type, authenticating with a **p
 3. In n8n, create a new **TextUnited API** credential and paste the token into the **Personal Access Token** field.
 4. **Base URL** defaults to `https://api.textunited.com` (production). Only change this if TextUnited has given you a different API environment to use (e.g. a staging or dev API).
 
-See TextUnited's [authentication reference](https://textunited.readme.io/reference/authentication) for details.
+See the [TextUnited API documentation](https://docs.textunited.com/docs/introduction) for details.
 
 ## Operations
 
@@ -101,7 +146,7 @@ Every operation above that has a **Segments** field offers the same **Specify Se
 
 ### Process
 
-Two things return a `processGuid` to track here: creating a project via **Text-Based Project → Create (Managed Quality Eval)** / **Create (In-House Quality Eval)**, or starting a translation via **Instant Translation → Create Instant File Translation**.
+Supported Quality Evaluation operations and instant file translation can start processes that you can track with this resource.
 
 - **Get** – fetches the current status, either by the process's own GUID (`GET /ProcessManagement/processes/{processGuid}`) or by the project's ID (`GET /ProcessManagement/processes/project/{projectId}`). The response's `state` field tells you what's happening — see below.
 - **Retry** – resumes a process whose `state` ends in `Failed` (`POST /ProcessManagement/processes/{processGuid}/retry`)
@@ -178,6 +223,12 @@ No TextUnited project is created for this flow — a webhook caller uploads a fi
 5. **TextUnited → Instant Translation → Get Instant File Translation** — same **Document Batch ID** from step 2; downloads the finished ZIP. Only kept by TextUnited for one day, so download it promptly once Completed.
 6. **Respond to Webhook** — **Respond With**: **Binary File**, **Input Field Name**: `data`.
 
+## Troubleshooting
+
+For help with installation, credentials, node configuration, translation output, and the GitHub workflow example, see the [TextUnited n8n setup guide](https://www.textunited.com/en/blog/how-to-set-up-textunited-node-in-n8n#troubleshooting), including its troubleshooting section.
+
+If you cannot connect your TextUnited credential, check that your account has API access and that the personal access token belongs to the TextUnited account you want to use.
+
 ## Roadmap
 
 This node intentionally ships with a focused surface first. Planned follow-ups:
@@ -191,6 +242,8 @@ This node intentionally ships with a focused surface first. Planned follow-ups:
 
 ## Resources
 
-- [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
-- [TextUnited API reference](https://textunited.readme.io/reference/api-reference)
-- [TextUnited website](https://www.textunited.com/)
+- [TextUnited’s n8n integration page](https://www.textunited.com/en/n8n)
+- [How to set up the TextUnited node in n8n](https://www.textunited.com/en/blog/how-to-set-up-textunited-node-in-n8n)
+- [TextUnited’s n8n integration listing](https://n8n.io/integrations/textunited/)
+- [The npm package](https://www.npmjs.com/package/@textunited/n8n-nodes-textunited)
+- [TextUnited API documentation](https://docs.textunited.com/docs/introduction)
