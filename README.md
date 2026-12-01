@@ -72,7 +72,7 @@ This node uses the **TextUnited API** credential type, authenticating with a **p
 3. In n8n, create a new **TextUnited API** credential and paste the token into the **Personal Access Token** field.
 4. **Base URL** defaults to `https://api.textunited.com` (production). Only change this if TextUnited has given you a different API environment to use (e.g. a staging or dev API).
 
-See TextUnited's [authentication reference](https://textunited.readme.io/reference/authentication) for details.
+See the [TextUnited API documentation](https://docs.textunited.com/docs/introduction) for details.
 
 ## Operations
 
@@ -242,11 +242,8 @@ This node intentionally ships with a focused surface first. Planned follow-ups:
 
 ## Resources
 
-- [TextUnited for n8n](https://www.textunited.com/en/n8n)
+- [TextUnited’s n8n integration page](https://www.textunited.com/en/n8n)
 - [How to set up the TextUnited node in n8n](https://www.textunited.com/en/blog/how-to-set-up-textunited-node-in-n8n)
-- [TextUnited integration on n8n](https://n8n.io/integrations/textunited/)
-- [TextUnited node on npm](https://www.npmjs.com/package/@textunited/n8n-nodes-textunited)
-- [TextUnited manifesto: The end of the TMS era](https://www.textunited.com/en/manifesto-the-end-of-tms-era)
-- [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
-- [TextUnited API reference](https://textunited.readme.io/reference/api-reference)
-- [TextUnited website](https://www.textunited.com/)
+- [TextUnited’s n8n integration listing](https://n8n.io/integrations/textunited/)
+- [The npm package](https://www.npmjs.com/package/@textunited/n8n-nodes-textunited)
+- [TextUnited API documentation](https://docs.textunited.com/docs/introduction)
